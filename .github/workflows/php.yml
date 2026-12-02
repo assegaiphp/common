@@ -14,7 +14,7 @@ jobs:
   release-policy:
     uses: assegaiphp/core/.github/workflows/package-policy.yml@d9f44d59d3157e55a342d101ff7157a907bf9796
     with:
-      console-ref: d66c11df1916a08b10c9006862a2d8d7bfedd96f
+      console-ref: 87f3466c5801e0823c13fdd3b81ce376573d63f3
       core-ref: 9a405927081cf3573faa38b9b87239c21707fae8
       inventory: meta/releases/0.11.json
 
