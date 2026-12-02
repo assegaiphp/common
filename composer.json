@@ -22,7 +22,7 @@
         "psr/log": "^3.0"
     },
     "require-dev": {
-        "pestphp/pest": "^4.4"
+        "pestphp/pest": "^5.3.7"
     },
     "config": {
         "allow-plugins": {
