@@ -22,6 +22,7 @@ The package currently provides:
 - PSR-3-compatible logging support
 - shared framework and HTTP exceptions
 - path helpers and terminal color enumerations
+- resolution of physical SQL database names from stable connection keys
 - queue interfaces, typed job encoding, job-type discovery, and process results used by the official queue transports
 
 ## Requirements
