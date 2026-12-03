@@ -2,3 +2,4 @@
 .vscode
 /.dev/
 /vendor/
+/tools/latest-php-tests/vendor/

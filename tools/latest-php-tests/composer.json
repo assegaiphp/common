@@ -1,0 +1,14 @@
+{
+    "name": "assegaiphp/common-test-tools",
+    "description": "Test runner for AssegaiPHP Common on newer PHP versions.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4.1",
+        "pestphp/pest": "~5.3.7"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
