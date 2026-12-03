@@ -12,11 +12,12 @@ permissions:
 
 jobs:
   release-policy:
-    uses: assegaiphp/core/.github/workflows/package-policy.yml@d9f44d59d3157e55a342d101ff7157a907bf9796
+    uses: assegaiphp/core/.github/workflows/package-policy.yml@b324dd889a96fe54e37b4ea27b57aac63e27c620
     with:
       console-ref: 87f3466c5801e0823c13fdd3b81ce376573d63f3
       core-ref: 9a405927081cf3573faa38b9b87239c21707fae8
       inventory: meta/releases/0.11.json
+      purpose: module-release
 
   build:
     needs: release-policy
@@ -41,6 +42,10 @@ jobs:
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
 
+      - name: Validate the latest-PHP test tools lock
+        if: matrix.php-version == 'latest'
+        run: composer --working-dir=tools/latest-php-tests validate --strict
+
       - name: Cache Composer packages
         uses: actions/cache@v4
         with:
@@ -51,7 +56,19 @@ jobs:
             ${{ runner.os }}-php-
 
       - name: Install dependencies
+        if: matrix.php-version != 'latest'
         run: composer install --prefer-dist --no-progress
 
       - name: Run test suite
+        if: matrix.php-version != 'latest'
         run: composer test
+
+      - name: Install runtime dependencies and the latest-PHP test tools
+        if: matrix.php-version == 'latest'
+        run: |
+          composer install --no-dev --prefer-dist --no-progress
+          composer --working-dir=tools/latest-php-tests install --prefer-dist --no-progress
+
+      - name: Run test suite on latest PHP
+        if: matrix.php-version == 'latest'
+        run: php tools/latest-php-tests/vendor/bin/pest --configuration=phpunit.xml --test-directory=../../tests
