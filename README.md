@@ -22,7 +22,7 @@ The package currently provides:
 - PSR-3-compatible logging support
 - shared framework and HTTP exceptions
 - path helpers and terminal color enumerations
-- resolution of physical SQL database names from stable connection keys
+- resolution of physical SQL database names from stable connection keys, using `database` first, then `name`, then the key
 - queue interfaces, typed job encoding, job-type discovery, and process results used by the official queue transports
 
 ## Requirements

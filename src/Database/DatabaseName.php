@@ -12,7 +12,7 @@ final class DatabaseName
   /** @param array<string, mixed> $config */
   public static function resolve(string $key, array $config = []): string
   {
-    $name = $config['name'] ?? $key;
+    $name = $config['database'] ?? $config['name'] ?? $key;
     if (!is_string($name) || trim($name) === '' || preg_match('/[;\x00-\x1f\x7f]/', $name) === 1) {
       throw new InvalidArgumentException('The configured database name must be a nonempty SQL connection name.');
     }
