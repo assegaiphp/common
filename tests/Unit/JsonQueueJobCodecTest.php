@@ -219,8 +219,8 @@ describe('queue callback and process result contracts', function (): void {
   it('resolves concrete processor job types without treating object as a class', function (): void {
     $processor = new QueueCodecProcessor();
 
-    expect(QueueJobTypeResolver::fromCallback([$processor, 'process']))->toBe(QueueCodecJob::class);
-    expect(QueueJobTypeResolver::fromCallback([$processor, 'processUntyped']))->toBeNull();
+    expect(QueueJobTypeResolver::resolveFromCallback([$processor, 'process']))->toBe(QueueCodecJob::class);
+    expect(QueueJobTypeResolver::resolveFromCallback([$processor, 'processUntyped']))->toBeNull();
   });
 
   it('keeps the hydrated job available on failed results', function (): void {

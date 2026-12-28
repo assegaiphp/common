@@ -104,7 +104,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
       $values = [];
       $reflection = new ReflectionClass($object);
 
-      foreach ($this->instanceProperties($reflection) as $property) {
+      foreach ($this->getInstanceProperties($reflection) as $property) {
         if (!$property->isInitialized($object)) {
           continue;
         }
@@ -130,7 +130,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
    *
    * @return array<string, ReflectionProperty>
    */
-  private function instanceProperties(ReflectionClass $reflection): array
+  private function getInstanceProperties(ReflectionClass $reflection): array
   {
     $properties = [];
 
@@ -221,7 +221,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
       return null;
     }
 
-    if (!$this->typeExists($expectedClass)) {
+    if (!$this->isDefinedType($expectedClass)) {
       throw new QueueException("Queue processor job type '{$expectedClass}' does not exist.");
     }
 
@@ -229,7 +229,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
       return $expectedClass;
     }
 
-    if (!$this->typeExists($encodedClass)) {
+    if (!$this->isDefinedType($encodedClass)) {
       throw new QueueException("Encoded queue job class '{$encodedClass}' does not exist.");
     }
 
@@ -266,7 +266,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
     }
 
     $constructor = $reflection->getConstructor();
-    $properties = $this->instanceProperties($reflection);
+    $properties = $this->getInstanceProperties($reflection);
     $consumed = [];
     $arguments = [];
 
@@ -626,7 +626,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
     $properties = $metadata['properties'] ?? null;
     $encodedClass = $metadata['class'] ?? null;
 
-    if (!is_array($properties) || !is_string($encodedClass) || !$this->typeExists($encodedClass)) {
+    if (!is_array($properties) || !is_string($encodedClass) || !$this->isDefinedType($encodedClass)) {
       throw new QueueException('Malformed object value in queue job envelope.');
     }
 
@@ -797,7 +797,7 @@ final class JsonQueueJobCodec implements QueueJobCodecInterface
     return $name;
   }
 
-  private function typeExists(string $class): bool
+  private function isDefinedType(string $class): bool
   {
     return class_exists($class) || interface_exists($class) || enum_exists($class);
   }

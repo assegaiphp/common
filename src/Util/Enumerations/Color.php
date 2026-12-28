@@ -35,7 +35,13 @@ enum Color: string
   case DARK_CYAN = "\e[2;36m";
   case DARK_WHITE = "\e[2;37m";
 
+  /** @deprecated Use getName() instead. Scheduled for removal in Common 0.13.0. */
   public function name(): string
+  {
+    return $this->getName();
+  }
+
+  public function getName(): string
   {
     return match($this) {
       self::RESET => 'none',
