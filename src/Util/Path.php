@@ -60,24 +60,24 @@ readonly class Path
     return !self::isFilePath($path);
   }
 
-  /**
-   * Determines whether the given path is an existing directory.
-   *
-   * @param string $path The path to the directory.
-   * @return bool Returns true if the directory exists, false otherwise.
-   */
+  /** @deprecated Use isExistingDirectory() instead. Scheduled for removal in Common 0.13.0. */
   public static function directoryExists(string $path): bool
+  {
+    return self::isExistingDirectory($path);
+  }
+
+  public static function isExistingDirectory(string $path): bool
   {
     return is_dir($path);
   }
 
-  /**
-   * Determines whether the given path is an existing directory.
-   *
-   * @param string $path The path to the file.
-   * @return bool Returns true if the filename exists and is a regular file, false otherwise.
-   */
+  /** @deprecated Use isExistingFile() instead. Scheduled for removal in Common 0.13.0. */
   public static function fileExists(string $path): bool
+  {
+    return self::isExistingFile($path);
+  }
+
+  public static function isExistingFile(string $path): bool
   {
     return is_file($path);
   }

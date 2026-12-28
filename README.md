@@ -51,6 +51,18 @@ The queue contracts provide a transport-neutral boundary shared by packages such
 
 Applications normally consume these contracts through Core dependency injection and the official queue packages rather than constructing the transport boundary directly.
 
+## Updating method calls
+
+The previous names remain available through Common 0.12.x. They are deprecated
+and scheduled for removal in 0.13.0.
+
+| Previous call | Replacement |
+| --- | --- |
+| `QueueJobTypeResolver::fromCallback()` | `QueueJobTypeResolver::resolveFromCallback()` |
+| `Color::name()` or `BackgroundColor::name()` | `getName()` on the same enum case |
+| `Path::directoryExists()` | `Path::isExistingDirectory()` |
+| `Path::fileExists()` | `Path::isExistingFile()` |
+
 ## Contributing
 
 For contribution and pull request conventions, see [Commit and PR Guidelines](./docs/commit-and-pr-guidelines.md).

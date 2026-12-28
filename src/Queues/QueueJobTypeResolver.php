@@ -16,9 +16,18 @@ use ReflectionUnionType;
 final class QueueJobTypeResolver
 {
   /**
+   * @deprecated Use resolveFromCallback() instead. Scheduled for removal in Common 0.13.0.
    * @return class-string|null
    */
   public static function fromCallback(callable $callback): ?string
+  {
+    return self::resolveFromCallback($callback);
+  }
+
+  /**
+   * @return class-string|null
+   */
+  public static function resolveFromCallback(callable $callback): ?string
   {
     $reflection = self::reflect($callback);
     $parameter = $reflection->getParameters()[0] ?? null;
